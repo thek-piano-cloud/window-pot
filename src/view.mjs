@@ -7,6 +7,19 @@ export const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return 
 export const day = w => { const [, m, d] = w.split('-'); return `${+m}월\u00a0${+d}일`; };
 export const DEFAULT = { place: 0, win: 1, spot: 2, face: 180, roof: 25, line: E.block(25), traced: false };
 
+// ── 자료 상태를 화면에 알리는 글: API 오류, 묵은 자료, 느린 응답, 빈 결과. 빌드(tools/build.mjs)가 쪽에 넣는다 ──
+// status = tools/fetch.mjs 가 남긴 { at: 확인한 날, ok, why: 못 받은 사유 } 또는 null, week = 가장 새 측정 주 또는 null, today = 만든 날
+export function notice(status, week, today) {
+  const age = week ? Math.round((Date.parse(today) - Date.parse(week)) / 864e5) : 0;
+  if (status && !status.ok) return `<p class="warn" role="status">GenRank 자료 확인 ${day(status.at)}: 새 자료를 받지 못했습니다(${esc(status.why)}).${week ? ` ${day(week)} 주 자료로 엽니다.` : ' 창 계산만 엽니다.'}</p>`;   // API 오류
+  if (week && age > 9) return `<p class="warn" role="status">가장 새 측정이 ${age}일 전(${day(week)} 주)입니다. 새 주가 올라오면 목록이 바뀝니다.</p>`;   // 묵은 자료
+  return status && week ? `<p>GenRank 자료 확인 ${day(status.at)}: ${day(week)} 주까지 받았습니다.</p>` : '';
+}
+// 느린 응답: app.mjs 가 5초 안에 뜨지 않거나, 받지 못했거나, 오류가 나거나, 스크립트가 꺼져 있으면 보인다. app.mjs 가 뜨면 지운다
+export const slowNote = (seed, today) => `<p class="warn" id="slow" role="status" hidden>화면이 아직 움직이지 않습니다. 연결이 느리거나 스크립트를 받지 못했을 수 있습니다. 아래 밝기와 목록은 ${seed} 기준으로 ${day(today)}에 셈해 둔 것이라 그대로 읽을 수 있습니다. <button type="button" onclick="location.reload()">다시 열기</button></p><noscript><p class="warn">스크립트가 꺼져 있어 지붕을 끌 수 없습니다. 아래 밝기와 목록은 ${seed} 기준으로 셈해 둔 것입니다.</p></noscript><script>(function(){var d=document,show=function(){var p=d.getElementById("slow");if(p&&!d.documentElement.dataset.on)p.hidden=false};setTimeout(show,5000);addEventListener("error",show,true)})()</script>`;
+// 빈 결과: 받아 둔 주가 하나도 없을 때 목록 자리에 넣는다. 가짜 목록으로 채우지 않는다
+export const emptyList = status => `<section id="rows0"><h2>AI 추천 목록은 아직 비어 있습니다</h2><p>GenRank에서 이번 주 답을 받지 못했습니다${status && !status.ok ? `(${esc(status.why)})` : ''}. 위의 볕 시각과 밝기 계산은 그대로 쓸 수 있습니다. 화분 라벨에 적힌 광도와 견줘 보세요.</p><ul class="lnk"><li>300lx부터: 낮은 광도 식물</li><li>800lx부터: 중간 광도 식물</li><li>1,500lx부터: 높은 광도 식물</li></ul></section>`;
+
 // 장면 좌표: 가로 390 세로 470. 창 유리 x 18~372, y 14~262
 export const G = { x0: 18, x1: 372, top: 14, hor: 250, bench: 398 };
 export const X = a => 195 + a * (177 / 75), Y = el => G.hor - el * 3.1;
@@ -80,7 +93,8 @@ export function months(j) { // 버티는 철을 월로. 한 달의 네 번 가�
 export function rows(s, plants, y, root = '') {
   const g = { ok: [], part: [], no: [], unknown: [] };
   for (const p of plants) { const j = E.judge(p.need, y); g[j.state].push([p, j]); }
-  const row = ([p]) => `<li><a class="n" href="${root}plant/${encodeURIComponent(p.path)}/">${esc(p.key)}</a><a class="g" href="${esc(p.gr)}">AI 답 ${p.n}개</a><span class="r">${p.need ? `${lx(E.NEED[p.need])}lx부터` : p.why === '종마다 기준이 다름' ? '종마다 다름' : '자료 없음'}</span></li>`;
+  // 식물 이름 → 이 서비스의 그 식물 쪽(/plant/<이름>/), 'GenRank 답 n개' → GenRank.com 의 그 식물 페이지(p.gr = https://www.genrank.com/ko-kr/e/<이름>)
+  const row = ([p]) => `<li><a class="n" href="${root}plant/${encodeURIComponent(p.path)}/">${esc(p.key)}</a><a class="g" href="${esc(p.gr)}" title="GenRank.com에서 ${esc(p.key)} 보기">GenRank 답 ${p.n}개</a><span class="r">${p.need ? `${lx(E.NEED[p.need])}lx부터` : p.why === '종마다 기준이 다름' ? '종마다 다름' : '자료 없음'}</span></li>`;
   const sec = (k, t, d) => g[k].length ? `<section class="grp ${k}"><h3>${t} <span>${g[k].length}종</span></h3>${d}<ul>${g[k].map(row).join('')}</ul></section>` : '';
   const move = [...new Set(g.part.map(([p]) => p.need))].map(n => `<div class="mv"><p>${lx(E.NEED[n])}lx 식물은 <b>${months(E.judge(n, y))}</b> 빛이 넉넉합니다. 나머지 철에는 창 쪽으로 당겨 놓으세요.</p><button type="button" data-ics="${n}">옮길 날 달력에 넣기</button></div>`).join('');
   return sec('ok', '여기서 1년 내내 버팁니다', '') + sec('part', '어떤 철에만 버팁니다', move) + sec('no', '이 자리에는 두지 마세요', '<p>한 해 중 가장 밝은 때에도 빛이 모자랍니다.</p>') + sec('unknown', '빛 기준을 못 찾았습니다', '<p>농촌진흥청 자료에 없거나 종마다 기준이 다릅니다. 살 때 물어보세요.</p>');

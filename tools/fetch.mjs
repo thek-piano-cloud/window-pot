@@ -16,13 +16,13 @@ export async function call(path, { key, gap = 6500, fetcher = fetch, tries = 4 }
     catch (e) { why = e.name === 'TimeoutError' ? '20초 안에 답이 없음' : '연결 실패'; await wait(gap * (i + 1)); continue; }
     if (r.ok) { const j = await r.json(); await wait(gap); return j; }
     const code = (await r.json().catch(() => ({}))).code || '';
-    if (r.status === 401) throw new Error('GenRank 가 키를 받아들이지 않음(401)');
+    if (r.status === 401) throw new Error('GenRank가 키를 받아들이지 않음(401)');
     if (r.status === 404) return null;                    // 재지 않은 주
     why = r.status + ' ' + code;
     if (r.status !== 429 && r.status < 500) break;
     await wait(Math.min(120, Number(r.headers.get('retry-after')) || 10 * (i + 1)) * (gap ? 1000 : 0));
   }
-  throw new Error(`GenRank 응답을 받지 못함: ${path.split('?')[0]} (${why})`);
+  throw new Error(`GenRank 응답을 받지 못함: ${path.split('?')[0]} (${why.trim()})`);
 }
 export async function run(opt) {
   const runs = (await call('/runs?language=ko', opt))?.runs || [];
@@ -45,8 +45,10 @@ export async function run(opt) {
   }
   console.log(added ? `새 주 ${added}개` : '새 주 없음'); return added;
 }
+// 받은 결과를 data/status.json 에 한 줄로 남긴다: { at 확인한 날, ok, why 못 받은 사유 }. 빌드가 읽어 화면에 적는다(V.notice). 저장소에는 올리지 않는다
+export const mark = (ok, why = '', file = new URL('data/status.json', root)) => writeFile(file, JSON.stringify({ at: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), ok, why: String(why).replace(/grk_\w+/g, '(키)').slice(0, 120) }));
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const key = process.env.GENRANK_API_KEY;
-  if (!key) { console.error('환경변수 GENRANK_API_KEY 가 비어 있습니다. 자료를 받지 않고 끝냅니다.'); process.exit(2); }
-  try { await run({ key }); } catch (e) { console.error(e.message); process.exit(1); }
+  if (!key) { await mark(false, 'API 키가 설정되지 않음'); console.error('환경변수 GENRANK_API_KEY 가 비어 있습니다. 자료를 받지 않고 끝냅니다.'); process.exit(2); }
+  try { await run({ key }); await mark(true); } catch (e) { await mark(false, e.message); console.error(e.message); process.exit(1); }
 }

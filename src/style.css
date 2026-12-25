@@ -35,10 +35,13 @@ fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}legend{padding:0;font-si
 #msg{min-height:26px;margin-top:6px;font-size:15px}.cp{width:100%;height:150px;font:inherit;padding:10px;border:1.5px solid var(--ink)}
 .yr h2{margin-top:20px}.yr svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}.ct{paint-order:stroke;stroke:var(--wall);stroke-width:4px}
 .src{color:var(--soft);font-size:15px}
-.back{border:solid var(--ink);border-width:1.5px 0;padding:12px 0;margin-top:32px;font-weight:800}
+.back{border:solid var(--ink);border-width:1.5px 0;padding:12px 0;margin:4px 0 14px;font-weight:800}
+.hint{display:block;font-size:15px;color:var(--soft);margin-top:8px}
+.warn{background:#F6F8F3;border:1.5px solid var(--ink);border-radius:3px;padding:10px 12px;margin:10px 0;font-size:15px}.warn button{display:flex;width:fit-content;min-height:44px;margin:8px 0 0;font-size:15px}
+.chg{margin:10px 0 0}.rem{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0 4px;font-size:15px}.rem button{min-height:44px;font-size:15px}.rem a{min-height:44px;display:inline-flex;align-items:center}
 .grp ul,.lnk{list-style:none;padding:0}.grp p{font-size:15px;color:var(--soft)}
-.grp li{display:grid;grid-template-columns:1fr 84px 92px;column-gap:8px;align-items:center;border-top:1px solid var(--line)}.grp ul{margin-top:8px}
-.grp .n{font-weight:800;min-height:46px;display:flex;align-items:center}.grp .r{text-align:right;font-size:15px}.grp .g{font-size:14px;color:var(--soft);min-height:46px;display:flex;align-items:center}.mv{margin:8px 0 14px}.mv button{margin-top:8px}.grp .mv p{color:inherit;font-size:16px}
+.grp li{display:grid;grid-template-columns:minmax(0,1fr) 118px 84px;column-gap:8px;align-items:center;border-top:1px solid var(--line)}.grp ul{margin-top:8px}
+.grp .n{font-weight:800;min-height:46px;display:flex;align-items:center}.grp .r{text-align:right;font-size:15px}.grp .g{font-size:14px;color:var(--soft);min-height:46px;display:flex;align-items:center;white-space:nowrap}.mv{margin:8px 0 14px}.mv button{margin-top:8px}.grp .mv p{color:inherit;font-size:16px}
 .grp.no .n{text-decoration:line-through;text-decoration-thickness:1.5px}
 .lnk li{border-top:1px solid var(--line);padding:11px 0}
 blockquote{margin:16px 0 6px;padding:0;font-size:18px;line-height:1.5}blockquote p::before{content:"“"}blockquote p::after{content:"”"}cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:4px}

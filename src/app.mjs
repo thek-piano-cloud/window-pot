@@ -1,5 +1,8 @@
 import * as E from './engine.mjs';
 import * as V from './view.mjs';
+// 첫 화면(/)만 움직인다: 지붕 끌기, 폰으로 재기, 저장, 꽃집에 보낼 글, 달력 파일. 목록과 숫자는 빌드가 넣은 첫 HTML 에 이미 있다.
+// 식물·질문·창 방향별 쪽은 주소가 따로 있다(/plant/<식물>/, /q/<질문>/, /window/<방향>/, tools/build.mjs 가 만든다). 주소 뒤 #f=… 는 내 창 설정을 담아 보내는 링크일 뿐이다.
+// 이 파일이 5초 안에 뜨지 않거나 오류가 나면 첫 HTML 의 #slow 안내가 보인다(V.slowNote). 뜨면 맨 아래에서 그 안내를 지우고, 자료가 묵었으면 목록 위에 알린다.
 const $ = i => document.getElementById(i), data = JSON.parse($('data').textContent), known = data.plants.filter(p => p.need), doy = E.doyOf(new Date());
 const s = { ...V.DEFAULT, line: V.DEFAULT.line.slice() }; let y, t;
 const say = m => { $('msg').textContent = m; clearTimeout(t); t = setTimeout(() => $('msg').textContent = '', 6000); };
@@ -53,18 +56,25 @@ $('share').addEventListener('click', async () => {
 $('copy')?.addEventListener('click', async e => { await copy($('reply').textContent, '복사했습니다.'); e.target.textContent = '복사했습니다'; setTimeout(() => e.target.textContent = '답 복사', 2500); });
 $('save').addEventListener('click', () => {
   const ok = known.filter(p => E.judge(p.need, y).state === 'ok').map(p => p.key);
-  say(store.set(JSON.stringify({ h: pack(), week: data.week, ok })) ? '저장했습니다. 새 주가 올라오면 이 창에 맞는 새 화분을 알려 드립니다.' : '이 브라우저는 저장을 막고 있습니다. ‘꽃집에 보낼 글’의 링크로 다시 열 수 있습니다.');
+  say(store.set(JSON.stringify({ h: pack(), week: data.week, ok })) ? '저장했습니다. 다시 열면 이 창으로 시작하고, 새 주가 올라와 있으면 이 창에 맞는 새 화분을 맨 위에 알려 드립니다.' : '이 브라우저는 저장을 막고 있습니다. ‘꽃집에 보낼 글’의 링크로 다시 열 수 있습니다.');
 });
 
+// 달력 파일(.ics) 내려받기. 쉼표는 형식에 맞게 \, 로 적는다
+function toCal(lines) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.map(l => l.replace(/,/g, '\\,')).join('\r\n')], { type: 'text/calendar' })); a.download = 'window-pot.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 // 상태가 바뀌는 날을 달력 파일로
 function ics(need) {
   const names = known.filter(p => p.need === need).map(p => p.key).join(', '), c = E.nextChange(need, y, doy), d = new Date(Date.now() + 9 * 36e5 + (c.days || 1) * 864e5), f = x => x.toISOString().slice(0, 10).replace(/-/g, '');
   const t = c.now ? '화분을 창 쪽으로 당기는 날' : '화분을 제자리로 돌려도 되는 날';
-  const b = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//window-pot//KO', 'BEGIN:VEVENT', `UID:${f(d)}-${need}-${doy}@window-pot`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${f(d)}`, `SUMMARY:${t}`, `DESCRIPTION:${names}\\n${V.placeWords(s)}\\n${V.lx(E.NEED[need])}lx 기준\\n${link()}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT9H', `DESCRIPTION:${t}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(l => l.replace(/,/g, '\\,')).join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([b], { type: 'text/calendar' })); a.download = 'window-pot.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toCal(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//window-pot//KO', 'BEGIN:VEVENT', `UID:${f(d)}-${need}-${doy}@window-pot`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${f(d)}`, `SUMMARY:${t}`, `DESCRIPTION:${names}\\n${V.placeWords(s)}\\n${V.lx(E.NEED[need])}lx 기준\\n${link()}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT9H', `DESCRIPTION:${t}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']);
   return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ics]'); if (b) b.textContent = ics(b.dataset.ics) + ' 달력 파일을 만들었습니다'; });
+// 다시 올 이유: 새 주 측정은 일요일 새벽에 끝나고 일·월·화 아침에 받아 올린다. 월요일 아침마다 알리는 달력 파일을 만든다. 링크에 지금 맞춘 창이 들어 있다
+$('remind')?.addEventListener('click', e => {
+  const k = new Date(Date.now() + 9 * 36e5), d = new Date(k.getTime() + (((8 - k.getUTCDay()) % 7) || 7) * 864e5), t = '이번 주 AI가 권한 화분 보기';
+  toCal(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//window-pot//KO', 'BEGIN:VEVENT', 'UID:weekly@window-pot', `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${d.toISOString().slice(0, 10).replace(/-/g, '')}`, 'RRULE:FREQ=WEEKLY', `SUMMARY:${t}`, `DESCRIPTION:내 창(${V.placeWords(s)})에 맞는 새 화분이 있는지 봅니다\\n${link()}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT10H', `DESCRIPTION:${t}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']);
+  e.target.textContent = '달력 파일을 만들었습니다. 월요일 아침마다 알립니다';
+});
 
 // ── 창 앞에서 재기 ──
 const dlg = $('dlg'); let zero = 0, pts = [], mode = '', last = null, stream, heading = null, wait;
@@ -105,6 +115,10 @@ $('cl').addEventListener('click', close); dlg.addEventListener('close', close);
 let saved = null; try { saved = JSON.parse(store.get()); } catch { /* 깨진 값은 무시 */ }
 if (location.hash.length > 1) unpack(location.hash.slice(1)); else if (saved?.h) unpack(saved.h);
 form(); live(); rest();
+document.documentElement.dataset.on = '1'; $('slow')?.remove();   // 화면이 떴다. 느릴 때의 안내를 지운다
+// 묵은 자료: 정적 화면이라 만든 날과 보는 날이 다르다. 보는 날이 측정 주보다 9일 넘게 뒤인데 빌드가 남긴 안내가 없으면 여기서 알린다
+const old = data.week ? Math.floor((Date.now() + 9 * 36e5 - Date.parse(data.week)) / 864e5) : 0;
+if (old > 9 && $('stale') && !$('stale').firstChild) $('stale').innerHTML = `<p class="warn" role="status">이 목록은 ${old}일 전(${V.day(data.week)} 주) 측정입니다. 새 주 자료를 아직 받지 못했습니다.</p>`;
 if (saved?.h && !location.hash && $('back')) {
   const ok = known.filter(p => E.judge(p.need, y).state === 'ok').map(p => p.key), add = ok.filter(k => !(saved.ok || []).includes(k));
   $('back').className = 'back'; $('back').textContent = saved.week === data.week ? '저장한 창으로 열었습니다.' : add.length ? `저장한 창에 맞는 새 화분: ${add.join(', ')}` : '새 주가 올라왔지만 이 창에 맞는 새 화분은 없습니다.';
