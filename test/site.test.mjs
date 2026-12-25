@@ -13,7 +13,7 @@ test('식물·질문·창 방향마다 따로 열리는 주소가 있고 사이�
 });
 test('첫 화면: 느릴 때와 스크립트가 꺼졌을 때의 안내가 있고, 목록 위에 질문마다 GenRank 링크가 있다', async () => {
   const h = T.get(join(D, 'index.html')); assert.match(h, /id="slow"[^>]* hidden/); assert.match(h, /<noscript>/);
-  if (/GenRank 답 \d/.test(h)) { for (const s of Object.keys(QUESTIONS)) assert.ok(h.includes(`genrank.com/ko-kr/q/${s}"`), s); assert.match(h, /id="remind"/); assert.match(h, /genrank\.com\/ko-kr\/e\//); }
+  if (/GenRank 답 \d/.test(h)) { for (const s of Object.keys(QUESTIONS)) assert.ok(h.includes(`genrank.com/ko-kr/q/${s}"`), s); assert.match(h, /id="remind"/); assert.match(h, /genrank\.com\/ko-kr\/e\//); assert.doesNotMatch(h, /답을 받지 못했습니다|비어 있습니다/); }
   assert.match(await readFile(join(D, 'feed.xml'), 'utf8'), /<feed xmlns/);
 });
 test('키가 새지 않는다', async () => { for (const f of files.filter(f => /\.(html|mjs|json|xml|txt)$/.test(f))) assert.doesNotMatch(await readFile(f, 'utf8'), /grk_[A-Za-z0-9]|Bearer|GENRANK_API_KEY/, f); });

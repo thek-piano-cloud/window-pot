@@ -11,7 +11,7 @@ export const DEFAULT = { place: 0, win: 1, spot: 2, face: 180, roof: 25, line: E
 // status = tools/fetch.mjs 가 남긴 { at: 확인한 날, ok, why: 못 받은 사유 } 또는 null, week = 가장 새 측정 주 또는 null, today = 만든 날
 export function notice(status, week, today) {
   const age = week ? Math.round((Date.parse(today) - Date.parse(week)) / 864e5) : 0;
-  if (status && !status.ok) return `<p class="warn" role="status">GenRank 자료 확인 ${day(status.at)}: 새 자료를 받지 못했습니다(${esc(status.why)}).${week ? ` ${day(week)} 주 자료로 엽니다.` : ' 창 계산만 엽니다.'}</p>`;   // API 오류
+  if (status && !status.ok) return `<p class="warn" role="status">GenRank 자료 확인 ${day(status.at)}: 새 주 자료를 받아 오지 못했습니다(${esc(status.why)}).${week ? ` ${day(week)} 주 자료로 엽니다.` : ' 창 계산만 엽니다.'}</p>`;   // API 오류
   if (week && age > 9) return `<p class="warn" role="status">가장 새 측정이 ${age}일 전(${day(week)} 주)입니다. 새 주가 올라오면 목록이 바뀝니다.</p>`;   // 묵은 자료
   return status && week ? `<p>GenRank 자료 확인 ${day(status.at)}: ${day(week)} 주까지 받았습니다.</p>` : '';
 }

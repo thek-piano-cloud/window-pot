@@ -43,7 +43,7 @@ test('받기 결과를 한 줄로 남긴다: 확인한 날, 성공 여부, 사�
   await mark(true, '', f); assert.equal(JSON.parse(await readFile(f, 'utf8')).ok, true);
 });
 test('화면에 알리는 글: API 오류는 사유와 쓰는 주, 묵은 자료는 며칠 전인지, 빈 결과는 빈 목록이라고 적는다', () => {
-  assert.match(V.notice({ at: '2026-12-25', ok: false, why: '503 <b>' }, '2026-12-20', '2026-12-25'), /받지 못했습니다\(503 &lt;b&gt;\)\. 12월\s20일 주 자료로 엽니다/);
+  assert.match(V.notice({ at: '2026-12-25', ok: false, why: '503 <b>' }, '2026-12-20', '2026-12-25'), /새 주 자료를 받아 오지 못했습니다\(503 &lt;b&gt;\)\. 12월\s20일 주 자료로 엽니다/);
   assert.match(V.notice({ at: '2026-12-25', ok: false, why: '401' }, null, '2026-12-25'), /창 계산만 엽니다/);
   assert.match(V.notice(null, '2026-12-06', '2026-12-25'), /가장 새 측정이 19일 전/); assert.equal(V.notice(null, '2026-12-20', '2026-12-25'), '');
   assert.match(V.notice({ at: '2026-12-25', ok: true, why: '' }, '2026-12-20', '2026-12-25'), /12월\s20일 주까지 받았습니다/);

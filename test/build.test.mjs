@@ -19,7 +19,7 @@ test('받아 둔 주가 없으면 권한 화분이라 말하지 않고 창 계�
 });
 test('새 주를 못 받은 날에는 지난주 자료로 열고 쪽마다 아래에 사유를 적는다', async () => {
   const page = await build('fail', { BUILD_DATE: '2026-12-25T03:00:00Z', STATUS_FILE: await status('s2', { at: '2026-12-25', ok: false, why: 'GenRank 응답을 받지 못함: /runs (503)' }) });
-  for (const f of ['index.html', 'week/index.html', 'how/index.html']) assert.match(await page(f), /새 자료를 받지 못했습니다\(GenRank 응답을 받지 못함: \/runs \(503\)\)\. \d+월\s\d+일 주 자료로 엽니다/, f);
+  for (const f of ['index.html', 'week/index.html', 'how/index.html']) assert.match(await page(f), /새 주 자료를 받아 오지 못했습니다\(GenRank 응답을 받지 못함: \/runs \(503\)\)\. \d+월\s\d+일 주 자료로 엽니다/, f);
 });
 test('받은 날에는 확인한 날을 적고, 측정이 9일 넘게 묵으면 며칠 전 것인지 적는다', async () => {
   let page = await build('ok', { BUILD_DATE: '2026-12-25T03:00:00Z', STATUS_FILE: await status('s3', { at: '2026-12-25', ok: true, why: '' }) });
