@@ -1,3 +1,7 @@
+/* 창이 고른 화분. 휴대폰(390px)부터 짠 배치이고, 넓은 화면(860px부터)에서만 창 그림과 조작부를 두 단으로 놓는다(맨 아래 @media).
+   색: 벽 #DCE3DC, 글자 #17251C, 볕 #FFD84A, 보조 글자, 줄, 화분(:root). 강조는 볕 노랑 하나. 그라데이션과 카드 격자는 쓰지 않는다.
+   글꼴: Gothic A1 두 굵기. 본문 500(16px, 줄 높이 1.62), 제목과 버튼 800(제목 27px, 넓은 화면 42px). 낱말 가운데서 줄이 끊기지 않게 keep-all.
+   손가락: 버튼 48px, 고르는 칸과 목록 줄 46px, 막대 44px. 창 그림은 휴대폰에서 화면 폭 전체(#sc 의 음수 여백), 재기 창은 화면 전체(100dvh). */
 @font-face{font-family:G;src:url(f/g5.woff2)format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:G;src:url(f/g8.woff2)format("woff2");font-weight:800;font-display:swap}
 :root{--wall:#DCE3DC;--ink:#17251C;--sun:#FFD84A;--soft:#46554B;--line:#A9B5AB;--clay:#A85B3A}
