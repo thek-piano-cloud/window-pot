@@ -1,0 +1,344 @@
+{
+ "source": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS00376",
+ "read": "2026-12-25",
+ "plants": {
+  "12954": {
+   "name": "개운죽",
+   "sci": "Dracaena sanderiana 'Virens'",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "12963": {
+   "name": "관음죽",
+   "sci": "Rhapis excelsa",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "12974": {
+   "name": "군자란",
+   "sci": "Clivia miniata",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "12979": {
+   "name": "헤테로파낙스 프라그란스 (해피트리)",
+   "sci": "Heteropanax fragrans",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "12983": {
+   "name": "행운목",
+   "sci": "Dracaena fragrans",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "12986": {
+   "name": "호야",
+   "sci": "Hoya carnosa",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "13002": {
+   "name": "테이블야자",
+   "sci": "Chamaedorea elegans",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "13004": {
+   "name": "틸란드시아",
+   "sci": "Tillandsia cyanea",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "13186": {
+   "name": "금전수",
+   "sci": "Zamioculcas zamiifolia",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "13189": {
+   "name": "필로덴드론 셀로움",
+   "sci": "Philodendron selloum",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "13240": {
+   "name": "페페로미아 오브투시폴리아",
+   "sci": "Peperomia obtusifolia",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "13245": {
+   "name": "팔레놉시스(호접란)",
+   "sci": "Phalaenopsis spp.",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "13248": {
+   "name": "파키라",
+   "sci": "Pachira aquatica",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "13318": {
+   "name": "켄챠야자",
+   "sci": "Howea forsteriana",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "13337": {
+   "name": "데코라고무나무",
+   "sci": "Ficus elastica var. decora",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "14688": {
+   "name": "드라세나 드라코",
+   "sci": "Dracaena draco",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "14689": {
+   "name": "드라세나 마지나타",
+   "sci": "Dracaena marginata",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "14694": {
+   "name": "드라세나 '송오브인디아'",
+   "sci": "Dracaena reflexa 'Song of India'",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "14700": {
+   "name": "디펜바키아 '마리안느'",
+   "sci": "Dieffenbachia 'Marianne'",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "14911": {
+   "name": "떡갈잎 고무나무",
+   "sci": "Ficus lyrata",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "14919": {
+   "name": "벤자민고무나무",
+   "sci": "Ficus benjamina",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "15831": {
+   "name": "벵갈고무나무",
+   "sci": "Ficus benghalensis",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "16037": {
+   "name": "보스톤고사리",
+   "sci": "Nephrolepis exaltata 'Bostoniensis'",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "16245": {
+   "name": "멕시코소철",
+   "sci": "Zamia pumila",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "16246": {
+   "name": "멜라니 고무나무",
+   "sci": "Ficus elastica 'Robusta'",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "16447": {
+   "name": "접란",
+   "sci": "Chlorophytum comosum",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "16449": {
+   "name": "몬스테라",
+   "sci": "Monstera deliciosa",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "18582": {
+   "name": "유카",
+   "sci": "Yucca",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "18658": {
+   "name": "알로카시아 아마조니카",
+   "sci": "Alocasia amazonica",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "18659": {
+   "name": "박쥐란",
+   "sci": "Platycerium bifurcatum",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "18660": {
+   "name": "안수리움",
+   "sci": "Anthurium andraeanum",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "18694": {
+   "name": "백량금",
+   "sci": "Ardisia crenata",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "19448": {
+   "name": "산세베리아",
+   "sci": "Sansevieria trifasciata",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "19451": {
+   "name": "산호수",
+   "sci": "Ardisia pusilla",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "19461": {
+   "name": "아이비",
+   "sci": "Hedera helix",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "19465": {
+   "name": "아레카야자",
+   "sci": "Chrysalidocarpus lutescens",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "19469": {
+   "name": "아글라오네마",
+   "sci": "Aglaonema commutatum",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "19663": {
+   "name": "세이프릿지 야자",
+   "sci": "Chamaedorea seifrizii Burret",
+   "light": [
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "19715": {
+   "name": "쉐플레라 '홍콩'",
+   "sci": "Schefflera arboricola",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "19716": {
+   "name": "스킨답서스",
+   "sci": "Epipremnum aureum",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  },
+  "19717": {
+   "name": "스파티필룸",
+   "sci": "Spathiphyllum wallisii",
+   "light": [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)"
+   ]
+  }
+ }
+}

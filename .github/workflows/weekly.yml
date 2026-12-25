@@ -1,0 +1,34 @@
+name: 새 주 확인하고 배포
+on:
+  schedule: [{ cron: '20 0 * * 0,1,2' }]   # 일·월·화 한국시각 오전 9시 20분
+  workflow_dispatch:
+  push: { branches: [main] }
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: npm test
+      - name: GenRank 새 주 받기
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+        run: npm run fetch
+        continue-on-error: true   # 못 받아도 지난주 자료로 화면은 유지한다
+      - id: p
+        uses: actions/configure-pages@v5
+      - run: pip install pillow && npm run build && npm run check
+        env: { SITE_URL: '${{ steps.p.outputs.base_url }}/' }
+      - name: 추린 주간 자료 저장
+        run: |
+          git config user.name window-pot-bot && git config user.email bot@users.noreply.github.com
+          git add data/weeks && (git diff --cached --quiet || (git commit -m "새 주 자료" && git push))
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: d
+        uses: actions/deploy-pages@v4

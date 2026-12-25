@@ -1,0 +1,2 @@
+{ "name": "window-pot", "private": true, "type": "module", "engines": { "node": ">=22" },
+  "scripts": { "fetch": "node tools/fetch.mjs", "build": "node tools/build.mjs && python tools/og.py", "test": "node --test test/unit.test.mjs", "check": "node --test test/site.test.mjs", "serve": "python -m http.server 4510 -d dist" } }

@@ -1,0 +1,75 @@
+export const CATEGORY = 'animals-plants';
+export const QUESTIONS = {
+  'plants-best-general-3': { text: '거실에 두기 좋은 큰 식물 뭐 있어?', short: '거실 큰 식물' },
+  'houseplants-easiest-care-ko': { text: '키우기 가장 쉬운 실내 식물은?', short: '키우기 쉬운 식물' },
+  'plants-indoor-air-quality-ko': { text: '실내 공기질에 가장 좋은 식물은?', short: '공기질에 좋은 식물' },
+  'plants-best-general-2': { text: '개업 선물로 좋은 식물 추천해 줘', short: '개업 선물 식물' },
+};
+export const GR = 'https://www.genrank.com/ko-kr';
+export const NONGSARO = 'https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS00376';
+
+// GenRank 답에 나온 이름 → 농사로 '실내식물' 번호. 사람이 학명을 맞춰 가며 적은 표다.
+// id 가 없으면 농사로 217종에 그 식물이 없다는 뜻, many 는 한 이름 아래 종마다 기준이 다르다는 뜻
+export const PLANTS = [
+  { key: '산세베리아', id: '19448', names: ['산세비에리아'], shape: 'blade' },
+  { key: '금전수', id: '13186', names: ['돈나무', '자미오쿨카스'], shape: 'feather' },
+  { key: '스킨답서스', id: '19716', names: ['포토스', '페토스', '에피프레넘'], shape: 'trail' },
+  { key: '아레카야자', id: '19465', names: [], shape: 'palm' },
+  { key: '몬스테라', id: '16449', names: ['몬스테라델리시오사'], shape: 'split' },
+  { key: '뱅갈고무나무', id: '15831', names: ['벵갈고무나무', '벵골고무나무'], shape: 'tree' },
+  { key: '인도고무나무', id: '13337', names: ['데코라고무나무'], shape: 'tree', note: '농사로에는 같은 종인 데코라고무나무로 실려 있습니다.' },
+  { key: '떡갈고무나무', id: '14911', names: ['떡갈잎고무나무', '바이올린잎무화과', '바이올린고무나무', '피들리프'], shape: 'tree' },
+  { key: '벤자민고무나무', id: '14919', names: ['벤자민'], shape: 'tree' },
+  { key: '파키라', id: '13248', names: ['머니 트리', '파키라 외목대'], shape: 'palm' },
+  { key: '테이블야자', id: '13002', names: [], shape: 'palm' },
+  { key: '스파티필름', id: '19717', names: ['스파티필룸', '스파티필럼', '스파티필람'], shape: 'broad' },
+  { key: '호접란', id: '13245', names: ['팔레놉시스', '팔레높시스', '만천홍'], shape: 'orchid' },
+  { key: '행운목', id: '12983', names: [], shape: 'feather' },
+  { key: '드라세나 마지나타', slug: 'dracaena-marginata', id: '14689', names: ['마지나타'], shape: 'blade' },
+  { key: '박쥐란', id: '18659', names: [], shape: 'split' },
+  { key: '호야', id: '12986', names: [], shape: 'trail' },
+  { key: '군자란', id: '12974', names: [], shape: 'broad' },
+  { key: '해피트리', id: '12979', names: [], shape: 'tree' },
+  { key: '안시리움', id: '18660', names: ['안스리움', '안수리움', '안투리움'], shape: 'broad' },
+  { key: '홍콩야자', id: '19715', names: ['셰플레라', '쉐플레라', '쉐프렐라'], shape: 'tree' },
+  { key: '켄차야자', id: '13318', names: ['켄챠야자', '켄티아야자'], shape: 'palm' },
+  { key: '알로카시아', id: '18658', names: [], shape: 'broad', note: '농사로에 실린 알로카시아 두 종의 광도 기준이 같아 그 값을 썼습니다.' },
+  { key: '아이비', id: '19461', names: ['헤데라', '잉글리시 아이비', '잉글리쉬 아이비'], shape: 'trail' },
+  { key: '산호수', id: '19451', names: [], shape: 'trail' },
+  { key: '백량금', id: '18694', names: ['만냥금'], shape: 'tree' },
+  { key: '멕시코소철', id: '16245', names: [], shape: 'feather' },
+  { key: '아글라오네마', id: '19469', names: [], shape: 'broad' },
+  { key: '접란', id: '16447', names: ['스파이더플랜트', '거미식물', '클로로피텀'], shape: 'blade' },
+  { key: '개운죽', id: '12954', names: [], shape: 'blade' },
+  { key: '관음죽', id: '12963', names: [], shape: 'palm' },
+  { key: '보스턴고사리', id: '16037', names: ['보스톤고사리'], shape: 'trail' },
+  { key: '드라세나 드라코', id: '14688', names: ['드라코'], shape: 'blade' },
+  { key: '송오브인디아', id: '14694', names: ['드라세나 송오브인디아'], shape: 'blade' },
+  { key: '멜라니고무나무', id: '16246', names: [], shape: 'tree' },
+  { key: '대나무야자', id: '19663', names: [], shape: 'palm', note: '농사로에는 세이프릿지 야자로 실려 있습니다.' },
+  { key: '유카', id: '18582', names: [], shape: 'blade' },
+  { key: '필로덴드론', id: '13189', names: [], shape: 'broad', note: '농사로에 실린 필로덴드론 일곱 종의 광도 기준이 같아 그 값을 썼습니다.' },
+  { key: '디펜바키아', id: '14700', names: [], shape: 'broad', note: '농사로에 실린 디펜바키아 두 종의 광도 기준이 같아 그 값을 썼습니다.' },
+  { key: '페페로미아', id: '13240', names: [], shape: 'broad', note: '농사로에 실린 페페로미아 일곱 종의 광도 기준이 같아 그 값을 썼습니다.' },
+  { key: '틸란드시아', id: '13004', names: [], shape: 'blade', note: '농사로에 실린 틸란드시아 두 종의 광도 기준이 같아 그 값을 썼습니다.' },
+  { key: '스투키', names: ['스투기'], shape: 'blade' },
+  { key: '여인초', names: [], shape: 'broad' },
+  { key: '극락조', names: ['극락조화', '스트렐리치아'], shape: 'broad' },
+  { key: '올리브나무', slug: '올리브-나무', names: [], shape: 'tree' },
+  { key: '유주나무', names: [], shape: 'tree' },
+  { key: '녹보수', names: [], shape: 'tree' },
+  { key: '율마', names: [], shape: 'tree' },
+  { key: '호랑가시나무', names: [], shape: 'tree' },
+  { key: '칼라데아 오르비폴리아', names: ['칼라테아 오르비폴리아'], shape: 'broad' },
+  { key: '필레아 페페', names: ['필레아 페페로미오이데스'], shape: 'broad' },
+  { key: '아가베 아테누아타', names: [], shape: 'blade' },
+  { key: '보틀트리', names: [], shape: 'tree' },
+  { key: '라벤더', names: [], shape: 'blade' },
+  { key: '유칼립투스', names: [], shape: 'tree' },
+  { key: '고무나무', names: ['고무나무류'], many: true, shape: 'tree' },
+  { key: '드라세나', names: ['드라세나류'], many: true, shape: 'blade' },
+];
+const norm = s => s.replace(/\([^)]*\)/g, '').replace(/[\s·'"‘’-]/g, '').toLowerCase();
+const index = new Map(PLANTS.flatMap(p => [p.key, ...p.names, p.slug || p.key].map(n => [norm(n), p])));
+export const findPlant = e => index.get(norm(e.name)) || index.get(norm(e.slug)) || null;
+export const allNames = PLANTS.flatMap(p => [p.key, ...p.names].map(n => [n, p.key])).sort((a, b) => b[0].length - a[0].length);
